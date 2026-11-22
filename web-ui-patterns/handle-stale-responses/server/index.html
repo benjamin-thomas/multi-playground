@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Handle stale responses</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { background: #1b1d22; color: #d8dbe0; font-family: system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+      a { color: #8ab4f8; }
+      h2 { margin-top: 2rem; font-size: 1.1rem; }
+      ul { padding-left: 1.2rem; }
+      code { background: #2a2d34; padding: 0 .3rem; border-radius: .2rem; }
+      td { padding: .15rem 1rem .15rem 0; vertical-align: top; }
+    </style>
+  </head>
+  <body>
+    <h1>Handle stale responses</h1>
+    <p>The same page, four front ends, one technique per page. See the README for the scenarios.</p>
+
+    <h2>Elm</h2>
+    <ul>
+      <li><a href="http://127.0.0.1:4401/naive.html">naive</a></li>
+      <li><a href="http://127.0.0.1:4401/sequence-by-hand.html">sequence by hand</a></li>
+      <li><a href="http://127.0.0.1:4401/sequence-by-type.html">sequence by type</a></li>
+      <li><a href="http://127.0.0.1:4401/cancel-request.html">cancel request</a></li>
+    </ul>
+
+    <h2>Angular</h2>
+    <ul>
+      <li><a href="http://127.0.0.1:4402/?v=naive">naive</a></li>
+      <li><a href="http://127.0.0.1:4402/?v=switch-all">switch-all</a></li>
+    </ul>
+
+    <h2>React</h2>
+    <ul>
+      <li><a href="http://127.0.0.1:4403/?v=naive">naive</a></li>
+      <li><a href="http://127.0.0.1:4403/?v=sequence">sequence</a></li>
+      <li><a href="http://127.0.0.1:4403/?v=abort">abort</a></li>
+      <li><a href="http://127.0.0.1:4403/?v=cleanup">cleanup</a></li>
+      <li><a href="http://127.0.0.1:4403/?v=tagged-sequence">tagged-sequence</a></li>
+      <li><a href="http://127.0.0.1:4403/?v=tagged-abort">tagged-abort</a></li>
+    </ul>
+
+    <h2>Relay</h2>
+    <ul>
+      <li><a href="http://127.0.0.1:4404/?v=naive">naive</a></li>
+      <li><a href="http://127.0.0.1:4404/?v=mutation-aborts">mutation-aborts</a></li>
+    </ul>
+
+    <h2>Server</h2>
+    <table>
+      <tr><td><code>make reset</code></td><td>back to the five seed users</td></tr>
+      <tr><td><code>make scenario-1</code></td><td>a 2-character search answers 1 s late</td></tr>
+      <tr><td><code>make scenario-2</code></td><td>a 2-character search answers 10 s late</td></tr>
+      <tr><td><code>make scenario-2-inbound</code></td><td>the same, slowed on the way in: the search reads after the write</td></tr>
+      <tr><td><code>make random</code></td><td>random delays on every leg</td></tr>
+      <tr><td><code>make fixed</code></td><td>every answer 400 ms after the request: slow but in order</td></tr>
+      <tr><td><code>make none</code></td><td>no delay</td></tr>
+    </table>
+  </body>
+</html>

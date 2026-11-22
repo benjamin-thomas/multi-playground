@@ -1,0 +1,8 @@
+# `foreman start` (or `make dev`). Each line execs the tool itself, not
+# `npm run dev`: a SIGTERM to npm leaves its child running.
+# foreman sets PORT for every process; ng serve would pick it over angular.json.
+server: cd server && exec node --watch src/server.ts
+elm: cd elm && exec node_modules/.bin/elm-watch hot
+angular: cd angular && exec env -u PORT node_modules/.bin/ng serve
+react: cd react && exec node_modules/.bin/vite
+relay: cd relay && node_modules/.bin/relay-compiler && exec node_modules/.bin/vite

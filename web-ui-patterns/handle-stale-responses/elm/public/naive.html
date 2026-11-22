@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stale responses — Elm (naive)</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/build/naive.js"></script>
+  </head>
+  <body>
+    <nav class="variants">
+      <a href="/naive.html" aria-current="page">naive</a>
+      <a href="/sequence-by-hand.html">sequence by hand</a>
+      <a href="/sequence-by-type.html">sequence by type</a>
+      <a href="/cancel-request.html">cancel request</a>
+    </nav>
+    <div id="app"></div>
+    <script>
+      Elm.Naive.init({ node: document.getElementById("app") });
+    </script>
+  </body>
+</html>

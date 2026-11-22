@@ -1,0 +1,6 @@
+{
+  "src": "./src",
+  "schema": "../server/src/schema.graphql",
+  "language": "typescript",
+  "eagerEsModules": true
+}

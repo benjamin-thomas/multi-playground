@@ -1,0 +1,30 @@
+{
+    "port": 4401,
+    "serve": "public",
+    "targets": {
+        "Naive": {
+            "inputs": [
+                "src/Naive.elm"
+            ],
+            "output": "public/build/naive.js"
+        },
+        "SequenceByHand": {
+            "inputs": [
+                "src/SequenceByHand.elm"
+            ],
+            "output": "public/build/sequence-by-hand.js"
+        },
+        "SequenceByType": {
+            "inputs": [
+                "src/SequenceByType.elm"
+            ],
+            "output": "public/build/sequence-by-type.js"
+        },
+        "CancelRequest": {
+            "inputs": [
+                "src/CancelRequest.elm"
+            ],
+            "output": "public/build/cancel-request.js"
+        }
+    }
+}

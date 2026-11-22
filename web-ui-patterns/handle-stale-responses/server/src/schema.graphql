@@ -1,0 +1,20 @@
+type User {
+  id: ID!
+  name: String!
+  createdAt: String!
+}
+
+type Query {
+  users(search: String): [User!]!
+}
+
+type CreateUserPayload {
+  user: User!
+  # Lets a mutation re-read any part of the graph in its answer: here, the
+  # list under the page's search.
+  query: Query!
+}
+
+type Mutation {
+  createUser(name: String!): CreateUserPayload!
+}

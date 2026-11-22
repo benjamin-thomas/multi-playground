@@ -4,6 +4,12 @@ A collection of minimal, reproducible examples showcasing common web UI patterns
 
 ## Projects
 
+### Handle stale responses
+
+A late network answer overwrites a newer state: a search answer landing after a newer one, or after a creation that already refreshed the list. The same page in Elm, Angular, React and React + Relay, against one server that can reorder answers, with a naive version and one file per technique (sequence numbers, request cancellation, RxJS `switchAll`, Relay's network layer).
+
+- **[handle-stale-responses](./handle-stale-responses/)**
+
 ### Notifications
 
 Demonstrates a notification system with smooth animations and independent lifecycles.

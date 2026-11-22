@@ -1,0 +1,11 @@
+{
+  "name": "handle-stale-responses-elm",
+  "private": true,
+  "scripts": {
+    "dev": "elm-watch hot",
+    "build": "elm-watch make --optimize"
+  },
+  "devDependencies": {
+    "elm-watch": "^2.0.0-beta.15"
+  }
+}

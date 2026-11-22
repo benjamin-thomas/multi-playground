@@ -1,0 +1,26 @@
+{
+  // `code handle-stale-responses.code-workspace`: one folder per project, so
+  // each gets its own tsconfig, elm.json or angular.json.
+  "folders": [
+    { "name": "handle-stale-responses", "path": "." },
+    { "name": "server", "path": "server" },
+    { "name": "elm", "path": "elm" },
+    { "name": "angular", "path": "angular" },
+    { "name": "react", "path": "react" },
+    { "name": "relay", "path": "relay" }
+  ],
+  "settings": {
+    // The projects have their own folder: hide them from the first one. These
+    // patterns only match at the root of a folder, so they hide nothing else.
+    "files.exclude": {
+      "server": true,
+      "elm": true,
+      "angular": true,
+      "react": true,
+      "relay": true
+    }
+  },
+  "extensions": {
+    "recommendations": ["elmtooling.elm-ls-vscode", "angular.ng-template", "meta.relay"]
+  }
+}

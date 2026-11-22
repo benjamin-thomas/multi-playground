@@ -1,0 +1,28 @@
+{
+  "name": "handle-stale-responses-relay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "relay-compiler && vite",
+    "relay": "relay-compiler",
+    "relay:watch": "relay-compiler --watch",
+    "build": "relay-compiler && vite build",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-relay": "^21.0.1",
+    "relay-runtime": "^21.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "babel-plugin-relay": "^21.0.1",
+    "relay-compiler": "^21.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vite-plugin-relay": "^2.2.1"
+  }
+}

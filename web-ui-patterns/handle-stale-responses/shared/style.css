@@ -1,0 +1,19 @@
+/* Shared by every front end, so they look and behave alike. */
+:root { color-scheme: dark; }
+body { background: #1b1d22; color: #d8dbe0; }
+input, button { background: #2a2d34; color: inherit; border: 1px solid #444a55; border-radius: .25rem; }
+body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+header { display: flex; gap: .5rem; align-items: center; }
+header input { flex: 1; padding: .5rem; font-size: 1rem; }
+button { padding: .5rem 1rem; font-size: 1rem; cursor: pointer; }
+ul.users { list-style: none; padding: 0; }
+ul.users li { padding: .5rem; border-bottom: 1px solid #333842; }
+.empty { color: #888; }
+.backdrop { position: fixed; inset: 0; background: #0006; display: grid; place-items: center; }
+.dialog { background: #23262d; padding: 1.5rem; border-radius: .5rem; min-width: 20rem; display: grid; gap: 1rem; }
+.dialog input { padding: .5rem; font-size: 1rem; }
+.dialog .actions { display: flex; justify-content: flex-end; gap: .5rem; }
+
+/* The links between the techniques of one front end. */
+nav.variants { display: flex; gap: 1rem; font-size: 0.85rem; }
+nav.variants a[aria-current="page"] { font-weight: bold; text-decoration: none; }

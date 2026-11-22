@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Scenario 2: three cases</title>
+<style>
+  :root { color-scheme: dark; --bg: #1b1d22; --fg: #d8dbe0; --dim: #7d838f; --line: #30343c;
+          --card: #22252b; --one: #e0a458; --two: #7ed491; --bad: #ff7b72; }
+  body { background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif;
+         max-width: 60rem; margin: 2rem auto; padding: 0 1.5rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; color: var(--dim); font-size: .9rem; margin-bottom: 2rem; }
+  .legend b { font-weight: 600; }
+  .case { background: var(--card); border-radius: .5rem; padding: 1rem 1.2rem .6rem; margin-bottom: 1.2rem; }
+  .case header { display: flex; justify-content: space-between; align-items: baseline; }
+  .case h2 { font-size: 1.05rem; margin: 0; }
+  .case .how { color: var(--dim); font-size: .85rem; }
+  .verdict { font-weight: 600; }
+  .ok { color: var(--two); } .bad { color: var(--bad); }
+  svg { width: 100%; height: auto; display: block; margin-top: .4rem; }
+  svg text { font: 13px system-ui, sans-serif; fill: var(--fg); }
+  svg .dim { fill: var(--dim); }
+  svg .mono { font-family: ui-monospace, monospace; font-size: 12px; }
+  h3 { font-size: 1rem; margin: 2.2rem 0 .8rem; }
+  table { border-collapse: collapse; background: var(--card); border-radius: .5rem; overflow: hidden; width: 100%; }
+  th, td { padding: .55rem 1rem; text-align: center; border-bottom: 1px solid var(--line); }
+  th { color: var(--dim); font-weight: 500; }
+  td:first-child { text-align: left; color: var(--dim); }
+  .seq { font-size: 1.05rem; letter-spacing: .25rem; }
+  .flip { outline: 1px solid var(--bad); border-radius: .25rem; padding: 0 .25rem; }
+</style>
+</head>
+<body>
+
+<h1>Scenario 2: three cases</h1>
+
+<div class="legend">
+  <span><b style="color:var(--one)">①</b> search <code>ab</code>, sent before the dialog opens</span>
+  <span><b style="color:var(--two)">②</b> creation of Abel (answers the list under <code>ab</code>)</span>
+  <span>┄ way in&nbsp;&nbsp;<b>●</b> the server reads the list&nbsp;&nbsp;━ way back</span>
+</div>
+
+<div id="cases"></div>
+
+<h3>The three orders</h3>
+<table>
+  <tr><th></th><th>Normal</th><th>Slow way back</th><th>Slow way in</th></tr>
+  <tr><td>departure</td><td class="seq">①②</td><td class="seq">①②</td><td class="seq">①②</td></tr>
+  <tr><td>read by the server</td><td class="seq">①②</td><td class="seq">①②</td><td class="seq"><span class="flip">②①</span></td></tr>
+  <tr><td>arrival</td><td class="seq">①②</td><td class="seq"><span class="flip">②①</span></td><td class="seq"><span class="flip">②①</span></td></tr>
+</table>
+
+<script>
+// Times in seconds. A fast leg takes 0.25 s so that it stays visible.
+const f = 0.25
+const cases = [
+  { title: "Normal", how: "no delay", ok: true,
+    one: { start: 0, read: f, end: 2 * f, list: "ABC, ABD" },
+    two: { start: 2, read: 2 + f, end: 2 + 2 * f, list: "ABC, ABD, Abel" } },
+  { title: "Slow way back", how: "slowLeg: outbound · ① comes back in 10 s", ok: false,
+    one: { start: 0, read: f, end: 10 + f, list: "ABC, ABD" },
+    two: { start: 2, read: 2 + f, end: 2 + 2 * f, list: "ABC, ABD, Abel" } },
+  { title: "Slow way in", how: "slowLeg: inbound · ① reaches the server in 10 s", ok: true,
+    one: { start: 0, read: 10, end: 10 + f, list: "ABC, ABD, Abel" },
+    two: { start: 2, read: 2 + f, end: 2 + 2 * f, list: "ABC, ABD, Abel" } },
+]
+
+const W = 900, left = 120, right = 20, tMax = 15
+const x = (t) => left + (t / tMax) * (W - left - right)
+const color = { one: "var(--one)", two: "var(--two)" }
+const glyph = { one: "①", two: "②" }
+
+function svg(c) {
+  const rows = { one: 48, two: 92 }, listY = 140, H = 184
+  let s = `<svg viewBox="0 0 ${W} ${H}">`
+  // axis
+  for (let t = 0; t <= 14; t += 2) {
+    s += `<line x1="${x(t)}" y1="14" x2="${x(t)}" y2="${H - 22}" stroke="var(--line)" />`
+    s += `<text class="dim" x="${x(t)}" y="${H - 6}" text-anchor="middle">${t} s</text>`
+  }
+  // the moment Abel exists on the server
+  const w = x(c.two.read)
+  s += `<line x1="${w}" y1="14" x2="${w}" y2="${listY + 14}" stroke="var(--two)" stroke-width="1.5" stroke-dasharray="6 4" />`
+  s += `<text x="${w + 6}" y="16" style="fill:var(--two);font-size:12px">Abel exists on the server →</text>`
+  // requests: the way in (thin, dashed), the read (dot), the way back (thick)
+  for (const k of ["one", "two"]) {
+    const r = c[k], y = rows[k]
+    s += `<text x="10" y="${y + 5}" fill="${color[k]}" style="fill:${color[k]};font-weight:600">${glyph[k]} ${k === "one" ? "search" : "creation"}</text>`
+    s += `<line x1="${x(r.start)}" y1="${y}" x2="${x(r.read)}" y2="${y}" stroke="${color[k]}" stroke-width="2" stroke-dasharray="5 4" />`
+    s += `<line x1="${x(r.read)}" y1="${y}" x2="${x(r.end)}" y2="${y}" stroke="${color[k]}" stroke-width="7" stroke-linecap="round" />`
+    if (r.read - r.start > 2) s += `<text class="dim" x="${(x(r.start) + x(r.read)) / 2}" y="${y - 8}" text-anchor="middle">way in</text>`
+    if (r.end - r.read > 2) s += `<text class="dim" x="${(x(r.read) + x(r.end)) / 2}" y="${y - 10}" text-anchor="middle">way back</text>`
+    s += `<circle cx="${x(r.read)}" cy="${y}" r="7" fill="var(--fg)" stroke="var(--card)" stroke-width="2" />`
+    const lx = Math.min(x(r.end) + 10, W - 130)
+    s += `<text class="mono" x="${lx}" y="${y - 10}" style="fill:${color[k]}">${r.list}</text>`
+  }
+  // what the list shows, segment by segment, in arrival order
+  s += `<text class="dim" x="10" y="${listY + 5}">list shown</text>`
+  const arrivals = ["one", "two"].map((k) => ({ k, ...c[k] })).sort((a, b) => a.end - b.end)
+  arrivals.forEach((a, i) => {
+    const to = i + 1 < arrivals.length ? arrivals[i + 1].end : tMax
+    const lost = i === arrivals.length - 1 && !c.ok
+    s += `<rect x="${x(a.end)}" y="${listY - 11}" width="${x(to) - x(a.end)}" height="22" rx="4"
+            fill="${color[a.k]}" opacity="${lost ? 0.35 : 0.18}" stroke="${lost ? "var(--bad)" : "none"}" />`
+    s += `<line x1="${x(a.end)}" y1="${rows[a.k] + 4}" x2="${x(a.end)}" y2="${listY - 11}" stroke="${color[a.k]}" stroke-dasharray="3 3" />`
+    if (x(to) - x(a.end) > 60)
+      s += `<text class="mono" x="${x(a.end) + 8}" y="${listY + 4}">${a.list}</text>`
+  })
+  return s + `</svg>`
+}
+
+document.getElementById("cases").innerHTML = cases.map((c) => `
+  <section class="case">
+    <header>
+      <div><h2>${c.title}</h2><span class="how">${c.how}</span></div>
+      <span class="verdict ${c.ok ? "ok" : "bad"}">${c.ok ? "Abel stays" : "Abel disappears"}</span>
+    </header>
+    ${svg(c)}
+  </section>`).join("")
+</script>
+</body>
+</html>
